@@ -1,0 +1,3 @@
+Look at this overhead photo of a plate of food. Estimate the total calories (kcal) of all the food on the plate.
+
+Answer only with JSON in this format: {"kcal": number}
