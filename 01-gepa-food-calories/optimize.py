@@ -11,9 +11,10 @@ from __future__ import annotations
 import argparse
 import time
 from pathlib import Path
+import mlflow
 
 import gepa.optimize_anything as oa
-from gepa.optimize_anything import EngineConfig, GEPAConfig, ReflectionConfig, optimize_anything
+from gepa.optimize_anything import EngineConfig, GEPAConfig, ReflectionConfig, optimize_anything, TrackingConfig
 
 from common import ROOT, load_env, load_split, reflection_model, score_dish, task_model
 
@@ -63,18 +64,21 @@ def main() -> None:
     config = GEPAConfig(
         engine=EngineConfig(max_metric_calls=args.budget, run_dir=str(run_dir), max_workers=args.workers),
         reflection=ReflectionConfig(reflection_lm=reflection_model()),
+        tracking=TrackingConfig(use_mlflow=True)
     )
     print(f"Task model {model}, reflection model {reflection_model()}, budget {args.budget}, run dir {run_dir}")
 
-    result = optimize_anything(
-        seed_candidate=seed,
-        evaluator=evaluator,
-        dataset=train,
-        valset=val,
-        objective=OBJECTIVE,
-        background=BACKGROUND,
-        config=config,
-    )
+
+    with mlflow.start_run():
+        result = optimize_anything(
+            seed_candidate=seed,
+            evaluator=evaluator,
+            dataset=train,
+            valset=val,
+            objective=OBJECTIVE,
+            background=BACKGROUND,
+            config=config,
+        )
 
     best = result.best_candidate
     (ROOT / "prompts" / "optimized_prompt.txt").write_text(best)
@@ -88,4 +92,6 @@ def main() -> None:
 
 
 if __name__ == "__main__":
+    import os
+    os.chdir(ROOT)
     main()

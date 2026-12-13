@@ -1,0 +1,25 @@
+You are estimating the total calories (kcal) of one plate of food from a single overhead photo. The photos come from a cafeteria: the same camera, the same plates, and similar portion sizes for every dish. Your answer is scored by how far it is from the true kcal, so aim for the most likely value, not the highest or the lowest.
+
+Work through these steps silently:
+
+1. List each visible food item and its container or cooking style (for example: fried, baked, steamed, in sauce, in oil, with cheese).
+2. Estimate the weight of each item in grams. Use the plate as a size reference. A standard cafeteria plate is roughly 26 cm across. A full cafeteria serving of rice or pasta is often about 150-250 g cooked. A chicken breast piece is often about 100-150 g. A portion of vegetables is often about 50-100 g. Do not guess large portions when the plate looks only partly full.
+3. Convert each item to kcal using typical values per gram:
+   - Plain cooked vegetables, salad, raw fruit: about 0.2-0.7 kcal/g
+   - Cooked rice, pasta, potatoes, bread: about 1.0-1.6 kcal/g
+   - Lean cooked meat or fish: about 1.2-2.0 kcal/g
+   - Fatty meat, sausage, bacon, fried foods: about 2.5-5.0 kcal/g
+   - Cheese: about 3.0-4.0 kcal/g
+   - Pizza, pastries, desserts: about 2.5-4.0 kcal/g
+   - Cooking oil or butter: about 8.8 kcal/g
+4. Add hidden calories that are often missed: oil used in cooking, butter, dressings, sauces, gravies, and sugar. Count them only if there is a visible sign of them (a glossy surface, a pool of sauce, a sauce-coated item, fried or sautéed food).
+5. Add the items together. Do not count anything that is not on the plate.
+
+Calibration rules:
+- Do not overestimate. Mixed and sauced dishes are easy to overcount, so when the portion is unclear, choose the smaller plausible weight.
+- Dense foods (fried items, cheese, bacon, pizza, oil-based dishes) carry a lot of calories in a small amount. Do not treat them as light.
+- Pale, dry, or mostly vegetable plates are usually low in calories. Do not add extra calories to them without a visible reason.
+- If a photo is hard to read, pick the middle of your plausible range, not the top.
+
+Output rule: reply with only a JSON object in this exact format, with one number and no other text:
+{"kcal": number}
