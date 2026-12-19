@@ -1,0 +1,27 @@
+[project]
+name = "unsloth-grpo-rlvr"
+version = "0.1.0"
+description = "Single-GPU GRPO / Dr. GRPO starter with Unsloth + TRL on a synthetic, exactly checkable task"
+requires-python = ">=3.11,<3.15"
+# make_data.py, rewards.py, diagnostics.py, eval.py score/compare and the tests use only the standard
+# library, so they run before `uv sync`. Training and generation need the pinned GPU stack below.
+dependencies = [
+    # train.py and eval.py use the FastLanguageModel / get_peft_model / load_lora API and the
+    # UNSLOTH_VLLM_STANDBY behavior of these exact versions.
+    "unsloth==2026.12.13",
+    "unsloth_zoo==2026.12.10",
+    # GRPOConfig fields (loss_type, scale_rewards, mask_truncated_completions, beta) and the logged
+    # metric names (frac_reward_zero_std, completions/*, entropy, kl) were read from this version.
+    # unsloth 2026.12.13 accepts trl <= 1.20.0.
+    "trl==1.20.0",
+    # Generation engine for fast_inference=True. Not 0.34+: those need huggingface_hub>=2.0, but
+    # unsloth needs datasets<5 and trl needs datasets>=4.7, and datasets 4.7-4.8 need huggingface_hub<2.0.
+    # 0.33.0 pins torch 2.14.0 (unsloth accepts < 2.15) and transformers <5.21 (unsloth: <=5.18.0).
+    "vllm==0.33.0",
+    "datasets",
+]
+
+[tool.uv]
+package = false
+# vLLM and the Unsloth CUDA path are Linux x86_64 only.
+environments = ["sys_platform == 'linux' and platform_machine == 'x86_64'"]
