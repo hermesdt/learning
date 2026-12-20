@@ -1,0 +1,15 @@
+[project]
+name = "grad-model-router"
+version = "0.1.0"
+description = "Train a cost-aware model router with Grad's RouterRecipe on synthetic traces and judge it against simple baselines"
+requires-python = ">=3.11"
+# make_data.py, fetch_sample.py, baselines.py and the tests use only the standard library, so they run
+# before `uv sync`. Only train_router.py needs the SDK.
+dependencies = [
+    # RouterRecipe, splits.BySession, datasets.push/get, runs.plan/create, Run.examples and the
+    # eval_report fields were read from this exact wheel (and the trainer source at tag v0.7.0).
+    "grad-sdk==0.7.0",
+]
+
+[tool.uv]
+package = false
