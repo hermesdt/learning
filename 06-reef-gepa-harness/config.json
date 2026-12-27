@@ -1,0 +1,6 @@
+{
+  "components": ["rules"],
+  "minibatch_size": 3,
+  "max_metric_calls": 60,
+  "seed": 0
+}
